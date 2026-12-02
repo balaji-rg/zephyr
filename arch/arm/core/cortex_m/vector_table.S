@@ -37,7 +37,17 @@ SECTION_SUBSEC_FUNC(exc_vector_table,_vector_table_section,_vector_table)
      * on the interrupt stack when CONFIG_INIT_STACKS is enabled before
      * switching to the interrupt stack for the rest of the early boot
      */
+
+     /* rgb
+      * This gives the initial stack pointer value, (MSP POINTER)
+      * why ? -> The CPU needs a valid stack before it can execute normal function calls.
+      */
     .word z_main_stack + CONFIG_MAIN_STACK_SIZE
+
+    /* rgb
+     * This is the address of the reset handler.
+     * The CPU obtains that address from the vector table and starts executing the reset handler.
+     */
 
     .word z_arm_reset
     .word z_arm_nmi

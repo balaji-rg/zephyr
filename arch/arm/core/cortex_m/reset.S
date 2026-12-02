@@ -94,7 +94,11 @@ SECTION_SUBSEC_FUNC(TEXT,_reset_section,__start)
     /* Reset CONTROL register */
     movs.n r0, #0
     msr CONTROL, r0
-    isb
+    isb  /* rgb
+	  * Instruction Synchronization Barrier.
+	  * It makes sure subsequent instructions execute with the updated processor control state.
+	  */
+
 #if defined(CONFIG_CPU_CORTEX_M_HAS_SPLIM)
     /* Clear SPLIM registers */
     movs.n r0, #0
@@ -176,6 +180,13 @@ SECTION_SUBSEC_FUNC(TEXT,_reset_section,__start)
     bl z_arm_init_arch_hw_at_boot
 #endif /* CONFIG_INIT_ARCH_HW_AT_BOOT */
 
+
+
+
+    /* rgb
+     * Interrupt masking during early startup
+     */
+
     /* lock interrupts: will get unlocked when switch to main task */
 #if defined(CONFIG_ARMV6_M_ARMV8_M_BASELINE)
     cpsid i
@@ -197,6 +208,12 @@ SECTION_SUBSEC_FUNC(TEXT,_reset_section,__start)
  * least equal to CONFIG_ISR_STACK_SIZE + MPU_GUARD_ALIGN_AND_SIZE
  * (may be larger due to rounding up for stack pointer aligning
  * purposes but this is sufficient during initialization).
+ */
+
+
+/* rgb
+ * Early stack preparation.
+ * Zephyr can initialize stack memory with a recognizable byte value.
  */
 
 #ifdef CONFIG_INIT_STACKS
