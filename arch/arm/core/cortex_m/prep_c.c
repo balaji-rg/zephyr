@@ -71,6 +71,12 @@ void __weak relocate_vector_table(void)
 #else
 #define VECTOR_ADDRESS 0
 
+/* rgb
+ * __weak marks the function as a weak symbol.
+ * A different implementation can provide a strong definition with the same name.
+ *  The linker will prefer the strong implementation.
+ */
+
 void __weak relocate_vector_table(void)
 {
 #if defined(CONFIG_XIP) && (CONFIG_FLASH_BASE_ADDRESS != 0) ||                                     \
@@ -197,6 +203,19 @@ extern FUNC_NORETURN void z_cstart(void);
  */
 FUNC_NORETURN void z_prep_c(void)
 {
+	/* rgb
+	 * A hook is a function that gives another software layer an opportunity to execute
+	 * its own initialization at a specific point in the startup sequence.
+	 *
+	 * Here, Zephyr allows the SoC implementation to perform early hardware-specific
+	 * initialization.
+	 *
+	 * Configure a hardware clock.
+	 * Configure special SoC registers.
+	 * Prepare memory controllers.
+	 * Perform hardware-specific initialization required before the kernel starts.
+	 */
+
 	soc_prep_hook();
 
 	relocate_vector_table();

@@ -31,8 +31,16 @@ void z_arm_interrupt_init(void)
 #if defined(CONFIG_MULTI_LEVEL_INTERRUPTS) && defined(CONFIG_2ND_LVL_ISR_TBL_OFFSET)
 	for (; irq < CONFIG_2ND_LVL_ISR_TBL_OFFSET; irq++) {
 #else
+	/* rgb
+	 * CONFIG_NUM_IRQS
+	 * interrupt lines connected to the NVIC.
+	 */
 	for (; irq < CONFIG_NUM_IRQS; irq++) {
 #endif
+		/* rgb
+		 * NVIC_SetPriority() writes the initial priority value for each of those
+		 * interrupt lines into the NVIC hardware.
+		 */
 		NVIC_SetPriority((IRQn_Type)irq, _IRQ_PRIO_OFFSET);
 	}
 }
