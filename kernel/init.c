@@ -218,6 +218,14 @@ static void z_sys_init_run_level(enum init_level level)
 	for (entry = levels[level]; entry < levels[level+1]; entry++) {
 		const struct device *dev = entry->dev;
 		int result = 0;
+		
+		/* rgb
+		 * This is a tracing hook that records the beginning of an initialization entry.
+		 * It can help debugging tools or tracing systems observe:
+		 * - Which initialization entry is being executed.
+		 * - Which initialization level it belongs to.
+		 * - The order in which initialization happens.
+		 */
 
 		sys_trace_sys_init_enter(entry, level);
 		if (dev != NULL) {
@@ -525,6 +533,13 @@ FUNC_NO_STACK_PROTECTOR
 FUNC_NORETURN void z_cstart(void)
 {
 	/* gcov hook needed to get the coverage report.*/
+	/* rgb
+	 * gcov?
+	 * It refers to code-coverage instrumentation.
+	 * During software testing, coverage tools can measure which parts of the
+	 * program have executed.
+	 * the definition is in subsys/testsuite/coverage/coverage.c
+	 */
 	gcov_static_init();
 
 	/* initialize early init calls */
